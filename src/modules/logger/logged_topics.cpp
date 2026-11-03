@@ -364,6 +364,13 @@ void LoggedTopics::add_system_identification_topics()
 	add_topic("vehicle_torque_setpoint");
 	add_topic("vehicle_acceleration");
 	add_topic("actuator_motors");
+
+	// Log the estimator output and the final ESC command path without the
+	// default profile's rate limits. This keeps PX4 v1.17 ULogs directly useful
+	// for data-driven vehicle and motor dynamics identification.
+	add_topic("vehicle_local_position");
+	add_topic("actuator_outputs");
+	add_topic("esc_status");
 }
 
 void LoggedTopics::add_high_rate_sensors_topics()
